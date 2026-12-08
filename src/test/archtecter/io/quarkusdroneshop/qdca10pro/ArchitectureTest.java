@@ -113,6 +113,8 @@ public class ArchitectureTest {
                 "javax..",
                 "jakarta..",
                 "tools.jackson..",
+                "io.apicurio..",
+                "org.apache.avro..",
                 "io.quarkus..",
                 "io.smallrye..",
                 "org.eclipse.microprofile..",
