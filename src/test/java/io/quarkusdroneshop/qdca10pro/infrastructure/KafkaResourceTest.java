@@ -9,15 +9,15 @@ import io.quarkusdroneshop.qdca10pro.domain.Qdca10pro;
 import io.quarkusdroneshop.qdca10pro.domain.valueobjects.OrderIn;
 import io.quarkusdroneshop.qdca10pro.testing.KafkaTestProfile;
 import io.quarkusdroneshop.qdca10pro.testing.KafkaTestResource;
-import io.smallrye.reactive.messaging.memory.InMemoryConnector;
-import io.smallrye.reactive.messaging.memory.InMemorySource;
+import io.smallrye.reactive.messaging.memory.TestIncoming;
+import io.smallrye.reactive.messaging.memory.TestingConnector;
+import org.eclipse.microprofile.reactive.messaging.spi.Connector;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import jakarta.enterprise.inject.Any;
 import jakarta.inject.Inject;
 import java.time.Instant;
 import java.util.UUID;
@@ -38,10 +38,10 @@ public class KafkaResourceTest {
     Qdca10pro Qdca10pro;
 
     @Inject
-    @Any
-    InMemoryConnector connector;
+    @Connector("smallrye-testing")
+    TestingConnector connector;
 
-    InMemorySource<OrderIn> ordersIn;
+    TestIncoming<OrderIn> ordersIn;
 
     // @Test
     // public void testOrderIn() {
