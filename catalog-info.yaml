@@ -41,6 +41,9 @@ kind: API
 metadata:
   name: kafka-bsite-qdca10pro-in
   description: "Kafka トピック: shop-asite.qdca10pro-in（QDCA10Pro注文チケット受信）"
+  tags:
+    - kafka
+    - kafka-topic
   annotations:
     backstage.io/kubernetes-cluster: b-cluster
     openmetadata/explore-url: "http://openmetadata-openmetadata.apps.cluster-8gdqh.8gdqh.sandbox2204.opentlc.com/topic/external-shop-cluster-kafka-bsite%3A9094.qdca10pro-in/schema"
