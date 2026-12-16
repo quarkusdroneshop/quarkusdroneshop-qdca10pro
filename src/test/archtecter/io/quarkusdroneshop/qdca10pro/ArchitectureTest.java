@@ -99,6 +99,7 @@ public class ArchitectureTest {
         classes()
             .that().resideInAPackage("io.quarkusdroneshop.qdca10pro.domain")
             .and().areNotInterfaces()
+            .and().areNotAnonymousClasses()   // switch 用にコンパイラが作る Qdca10pro$1 などは対象外
             .should().bePublic();
 
     @ArchTest
