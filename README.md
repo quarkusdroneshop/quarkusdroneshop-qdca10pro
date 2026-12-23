@@ -5,22 +5,27 @@ Quarkus ベースのドリンク製造マイクロサービス (QDCA10Pro モデ
 ## アーキテクチャ
 
 ```
-quarkusdroneshop-counter
-    │  qdca10pro-in (dev) / shop-asite.qdca10pro-in (prod) ──▶
+dataproduct-assembly-dispatch (prod、Counter の依頼を、データプロダクトが仕分けたもの)
+qdca10pro-in (dev のみ)
+    │
     ▼
 quarkusdroneshop-qdca10pro
     │
-    ├──▶ orders-up        (製造完了通知 → counter)
-    └──▶ eighty-six       (在庫切れ通知)
+    ├──▶ orders-up        (製造完了通知 → counter / OrderEvents)
+    ├──▶ eighty-six       (在庫切れ通知)
+    ├──▶ dataproduct-component-stock-decrement (部品の消費)
+    └──◀ dataproduct-component-stock-quantity  (部品の在庫数)
 ```
 
 ## Kafka トピック
 
 | チャネル | dev トピック | prod トピック | 方向 |
 |---|---|---|---|
-| orders-in | `qdca10pro-in` | `shop-asite.qdca10pro-in` | 受信 |
+| orders-in | `qdca10pro-in` | `${ORDERS_IN_TOPIC:dataproduct-assembly-dispatch}` | 受信 |
 | orders-up | `orders-up` | `orders-up` | 送信 |
 | eighty-six | `eighty-six` | `eighty-six` | 送信 |
+| component-stock-decrement | `dataproduct-component-stock-decrement` | 同左 | 送信 |
+| component-stock-quantity | `dataproduct-component-stock-quantity` | 同左 | 受信 |
 
 ## ローカル開発
 
